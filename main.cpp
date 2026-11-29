@@ -37,20 +37,34 @@ namespace Transformers
     struct Transformers {
         virtual ~Transformers() = default;
 
-        virtual void transform([[maybe_unused]] unsigned type = 0) {}
+        virtual void transform() = 0;
     };
 
     struct Autobots : virtual Transformers {};
 
     struct Decepticons : virtual Transformers {};
 
-    struct Plane : virtual Transformers {};
+    struct MultiChanger : virtual Transformers {
+        using Transformers::transform;
 
-    struct TripleChanger : virtual Transformers {};
+        virtual void transform(unsigned type) = 0;
+    };
+
+    struct TripleChanger : virtual MultiChanger {};
+
+    template<typename... Members>
+    struct Combiners : virtual Transformers {};
+
+    struct Constructicons : virtual Decepticons {};
+
+    template<Color c>
+    struct Seeker : virtual Decepticons {};
 
     struct OptimusPrime : virtual Autobots {};
 
     struct Megatron : virtual Decepticons {};
+
+    struct Bumblebee : virtual Autobots {};
 
     struct Soundwave : virtual Decepticons {
         template<Color c>
@@ -58,25 +72,26 @@ namespace Transformers
             constexpr static Color color = c;
         };
 
-        struct Rumble : virtual Casettes <
+        // *INDENT-OFF*
+        struct Rumble : virtual Casettes<
 #ifdef _RUMBLE_IS_BLUE
             Color::Blue
 #else
             Color::Red
 #endif
-            > {};
+        > {};
 
-        struct Frenzy : virtual Casettes <
+        struct Frenzy : virtual Casettes<
 #ifdef _FRENZY_IS_BLUE
             Color::Blue
 #else
             Color::Red
 #endif
-            > {};
+        > {};
+        // *INDENT-ON*
     };
 
-    template<Color c>
-    struct Seeker : virtual Plane, virtual Decepticons {};
+    struct Shockwave : virtual Decepticons {};
 
     template<Color c = Color::Red>
     struct Starscream : virtual Seeker<c> {};
@@ -87,7 +102,32 @@ namespace Transformers
     template<Color c = Color::Purple>
     struct Skywrap : virtual Seeker<c> {};
 
-    struct JetFire : virtual Plane, virtual Autobots {};
+    struct JetFire : virtual Autobots {};
 
     struct Blitzwing : virtual TripleChanger, virtual Decepticons {};
+
+    struct Astrotrain : virtual TripleChanger, virtual Decepticons {};
+
+    struct Scrapper : virtual Constructicons {};
+
+    struct Bonecrusher : virtual Constructicons {};
+
+    struct Scavenger : virtual Constructicons {};
+
+    struct Mixmaster : virtual Constructicons {};
+
+    struct Hook : virtual Constructicons {};
+
+    struct LongHaul : virtual Constructicons {};
+
+    // *INDENT-OFF*
+    struct Devastator : virtual Combiners<
+        Scrapper,
+        Bonecrusher,
+        Scavenger,
+        Mixmaster,
+        Hook,
+        LongHaul
+    >, virtual Decepticons {};
+    // *INDENT-ON*
 }
