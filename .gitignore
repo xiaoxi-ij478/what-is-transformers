@@ -1,0 +1,8 @@
+*.depend
+*.layout
+cscope.out
+lib_finder.script
+ValgrindOut.xml
+bin/
+obj/
+.cccc/
