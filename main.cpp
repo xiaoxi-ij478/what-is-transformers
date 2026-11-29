@@ -50,21 +50,23 @@ namespace Transformers
         virtual void transform(unsigned type) = 0;
     };
 
-    struct TripleChanger : virtual MultiChanger {};
-
     template<typename... Members>
     struct Combiners : virtual Transformers {};
+
+    struct TripleChanger : virtual MultiChanger {};
 
     struct Constructicons : virtual Decepticons {};
 
     template<Color c>
     struct Seeker : virtual Decepticons {};
 
+    struct Dinobots : virtual Autobots {};
+
     struct OptimusPrime : virtual Autobots {};
 
-    struct Megatron : virtual Decepticons {};
-
     struct Bumblebee : virtual Autobots {};
+
+    struct Megatron : virtual Decepticons {};
 
     struct Soundwave : virtual Decepticons {
         template<Color c>
@@ -93,6 +95,8 @@ namespace Transformers
 
     struct Shockwave : virtual Decepticons {};
 
+    struct JetFire : virtual Autobots {};
+
     template<Color c = Color::Red>
     struct Starscream : virtual Seeker<c> {};
 
@@ -101,8 +105,6 @@ namespace Transformers
 
     template<Color c = Color::Purple>
     struct Skywrap : virtual Seeker<c> {};
-
-    struct JetFire : virtual Autobots {};
 
     struct Blitzwing : virtual TripleChanger, virtual Decepticons {};
 
@@ -130,4 +132,14 @@ namespace Transformers
         LongHaul
     >, virtual Decepticons {};
     // *INDENT-ON*
+
+    struct Jazz : virtual Autobots {};
+
+    struct Sideswipe : virtual Autobots {};
+
+    struct Wheeljack : virtual Autobots {};
+
+    struct Grimlock : virtual Dinobots {};
+
+    struct Prowl : virtual Autobots {};
 }
