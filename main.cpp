@@ -61,6 +61,8 @@ namespace Transformers
 
     struct Constructicons : virtual Decepticons {};
 
+    struct Insecticons : virtual Decepticons {};
+
     template<Color c>
     struct Seeker : virtual Decepticons {};
 
@@ -136,6 +138,12 @@ namespace Transformers
         LongHaul
     >, virtual Decepticons {};
     // *INDENT-ON*
+
+    struct Shrapnel : virtual Insecticons {};
+
+    struct Bombshell : virtual Insecticons {};
+
+    struct Kickback : virtual Insecticons {};
 
     struct Jazz : virtual Autobots {};
 
