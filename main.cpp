@@ -1,3 +1,5 @@
+#include <tuple>
+
 #define _FRENZY_IS_BLUE
 
 #ifdef _RUMBLE_IS_BLUE
@@ -51,7 +53,9 @@ namespace Transformers
     };
 
     template<typename... Members>
-    struct Combiners : virtual Transformers {};
+    struct Combiners : virtual Transformers {
+        std::tuple<Members&...> members;
+    };
 
     struct TripleChanger : virtual MultiChanger {};
 
