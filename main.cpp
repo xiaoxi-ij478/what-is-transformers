@@ -127,6 +127,18 @@ namespace Transformers
 
         struct Bluestreak : virtual Autobots {};
 
+        struct Hoist : virtual Autobots {};
+
+        struct Hound : virtual Autobots {};
+
+        struct Cliffjumper : virtual Autobots {};
+
+        struct Gears : virtual Autobots {};
+
+        struct Powerglide : virtual Autobots {};
+
+        struct Perceptor : virtual Autobots {};
+
         inline namespace __Dinobots
         {
             struct Grimlock : virtual Dinobots {};
