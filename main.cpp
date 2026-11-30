@@ -83,7 +83,7 @@ namespace Transformers
         };
 
         template<typename CombinerType, unsigned index>
-        using combiner_member_type_t = combiner_member_type<CombinerType, index>::type;
+        using combiner_member_type_t = typename combiner_member_type<CombinerType, index>::type;
 
         struct TripleChanger : virtual MultiChanger {};
 
