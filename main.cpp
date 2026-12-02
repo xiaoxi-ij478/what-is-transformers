@@ -71,8 +71,8 @@ namespace Transformers
         template<typename CombinerType, unsigned index>
         struct combiner_member_type;
 
-        template<template<typename...> typename CombinerType, unsigned index, typename... CombinerMemberTypes>
-        struct combiner_member_type<CombinerType<CombinerMemberTypes...>, index> {
+        template<unsigned index, typename... CombinerMemberTypes>
+        struct combiner_member_type<Combiner<CombinerMemberTypes...>, index> {
             static_assert(
                 index < sizeof...(CombinerMemberTypes),
                 "index must be smaller than member count"
