@@ -108,6 +108,10 @@ namespace Transformers
             const inline static std::string zh_name = "警车";
         };
 
+        struct RedAlert : virtual Autobots {
+            const inline static std::string zh_name = "红色警报";
+        };
+
         struct Mirage : virtual Autobots {
             const inline static std::string zh_name = "幻影";
         };
