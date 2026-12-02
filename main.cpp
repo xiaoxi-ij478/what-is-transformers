@@ -16,7 +16,9 @@ enum class Color {
     Blue,
     Green,
     Purple,
-    White
+    White,
+    Black,
+    Yellow
 };
 
 namespace Transformers
@@ -182,6 +184,14 @@ namespace Transformers
 #endif
             > {};
             // *INDENT-ON*
+
+            struct Ravage : virtual Cassettes<Color::Black> {};
+
+            struct Laserbeak : virtual Cassettes<Color::Red> {};
+
+            struct Buzzsaw : virtual Cassettes<Color::Yellow> {};
+
+            struct Ratbat : virtual Cassettes<Color::Purple> {};
         };
 
         struct Shockwave : virtual Decepticons {};
