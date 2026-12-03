@@ -22,6 +22,8 @@ enum class Color {
     Yellow
 };
 
+#define ZH_NAME(name) const inline static std::string zh_name = name
+
 namespace Transformers
 {
     namespace Artstyle
@@ -74,104 +76,104 @@ namespace Transformers
     inline namespace __NVIDIAInside
     {
         struct OptimusPrime : virtual Autobots {
-            const inline static std::string zh_name = "擎天柱";
+            ZH_NAME("擎天柱");
         };
 
         struct Bumblebee : virtual Autobots {
-            const inline static std::string zh_name = "大黄蜂";
+            ZH_NAME("大黄蜂");
         };
 
         struct Ironhide : virtual Autobots {
-            const inline static std::string zh_name = "铁皮";
+            ZH_NAME("铁皮");
         };
     }
 
     inline namespace __Autobots
     {
         struct Jetfire : virtual Autobots {
-            const inline static std::string zh_name = "天火";
+            ZH_NAME("天火");
         };
 
         struct Jazz : virtual Autobots {
-            const inline static std::string zh_name = "爵士";
+            ZH_NAME("爵士");
         };
 
         struct Sideswipe : virtual Autobots {
-            const inline static std::string zh_name = "横炮";
+            ZH_NAME("横炮");
         };
 
         struct Wheeljack : virtual Autobots {
-            const inline static std::string zh_name = "千斤顶";
+            ZH_NAME("千斤顶");
         };
 
         struct Prowl : virtual Autobots {
-            const inline static std::string zh_name = "警车";
+            ZH_NAME("警车");
         };
 
         struct RedAlert : virtual Autobots {
-            const inline static std::string zh_name = "红色警报";
+            ZH_NAME("红色警报");
         };
 
         struct Mirage : virtual Autobots {
-            const inline static std::string zh_name = "幻影";
+            ZH_NAME("幻影");
         };
 
         struct Ratcher : virtual Autobots {
-            const inline static std::string zh_name = "救护车";
+            ZH_NAME("救护车");
         };
 
         struct Smokescreen : virtual Autobots {
-            const inline static std::string zh_name = "烟幕";
+            ZH_NAME("烟幕");
         };
 
         struct Bluestreak : virtual Autobots {
-            const inline static std::string zh_name = "蓝霹雳";
+            ZH_NAME("蓝霹雳");
         };
 
         struct Hoist : virtual Autobots {
-            const inline static std::string zh_name = "吊车";
+            ZH_NAME("吊车");
         };
 
         struct Hound : virtual Autobots {
-            const inline static std::string zh_name = "探长";
+            ZH_NAME("探长");
         };
 
         struct Cliffjumper : virtual Autobots {
-            const inline static std::string zh_name = "飞过山";
+            ZH_NAME("飞过山");
         };
 
         struct Gears : virtual Autobots {
-            const inline static std::string zh_name = "变速箱";
+            ZH_NAME("变速箱");
         };
 
         struct Powerglide : virtual Autobots {
-            const inline static std::string zh_name = "滑翔机";
+            ZH_NAME("滑翔机");
         };
 
         struct Perceptor : virtual Autobots {
-            const inline static std::string zh_name = "感知器";
+            ZH_NAME("感知器");
         };
 
         inline namespace __Dinobots
         {
             struct Grimlock : virtual Dinobots {
-                const inline static std::string zh_name = "钢锁";
+                ZH_NAME("钢锁");
             };
 
             struct Sludge : virtual Dinobots {
-                const inline static std::string zh_name = "淤泥";
+                ZH_NAME("淤泥");
             };
 
             struct Snarl : virtual Dinobots {
-                const inline static std::string zh_name = "嚎叫";
+                ZH_NAME("嚎叫");
             };
 
             struct Slag : virtual Dinobots {
-                const inline static std::string zh_name = "铁渣";
+                ZH_NAME("铁渣");
             };
 
             struct Swoop : virtual Dinobots {
-                const inline static std::string zh_name = "飞标";
+                ZH_NAME("飞标");
             };
         }
     }
@@ -179,11 +181,11 @@ namespace Transformers
     inline namespace __Decepticons
     {
         struct Megatron : virtual Decepticons {
-            const inline static std::string zh_name = "威震天";
+            ZH_NAME("威震天");
         };
 
         struct Soundwave : virtual Decepticons {
-            const inline static std::string zh_name = "声波";
+            ZH_NAME("声波");
 
             // because Blaster also has cassettes, we define Soundwave's
             // cassettes inside his own class
@@ -200,7 +202,7 @@ namespace Transformers
                 Color::Red
 #endif
             > {
-                const inline static std::string zh_name = "轰隆隆";
+                ZH_NAME("轰隆隆");
             };
 
             struct Frenzy : virtual Cassettes<
@@ -210,84 +212,84 @@ namespace Transformers
                 Color::Red
 #endif
             > {
-                const inline static std::string zh_name = "迷乱";
+                ZH_NAME("迷乱");
             };
             // *INDENT-ON*
 
             struct Ravage : virtual Cassettes<Color::Black> {
-                const inline static std::string zh_name = "机器狗";
+                ZH_NAME("机器狗");
             };
 
             struct Laserbeak : virtual Cassettes<Color::Red> {
-                const inline static std::string zh_name = "激光鸟";
+                ZH_NAME("激光鸟");
             };
 
             struct Buzzsaw : virtual Cassettes<Color::Yellow> {
-                const inline static std::string zh_name = "圆锯鸟";
+                ZH_NAME("圆锯鸟");
             };
 
             struct Ratbat : virtual Cassettes<Color::Purple> {
-                const inline static std::string zh_name = "机器蝙蝠";
+                ZH_NAME("机器蝙蝠");
             };
         };
 
         struct Shockwave : virtual Decepticons {
-            const inline static std::string zh_name = "震荡波";
+            ZH_NAME("震荡波");
         };
 
         inline namespace __Seekers
         {
             template<Color c = Color::Red>
             struct Starscream : virtual Seeker<c> {
-                const inline static std::string zh_name = "红蜘蛛";
+                ZH_NAME("红蜘蛛");
             };
 
             template<Color c = Color::Blue>
             struct Thundercracker : virtual Seeker<c> {
-                const inline static std::string zh_name = "惊天雷";
+                ZH_NAME("惊天雷");
             };
 
             template<Color c = Color::Purple>
             struct Skywrap : virtual Seeker<c> {
-                const inline static std::string zh_name = "闹翻天";
+                ZH_NAME("闹翻天");
             };
         }
 
         inline namespace __TripleChanger
         {
             struct Blitzwing : virtual TripleChanger, virtual Decepticons {
-                const inline static std::string zh_name = "闪电";
+                ZH_NAME("闪电");
             };
 
             struct Astrotrain : virtual TripleChanger, virtual Decepticons {
-                const inline static std::string zh_name = "大火车";
+                ZH_NAME("大火车");
             };
         }
 
         inline namespace __Constructicons
         {
             struct Scrapper : virtual Constructicons {
-                const inline static std::string zh_name = "铲土机";
+                ZH_NAME("铲土机");
             };
 
             struct Bonecrusher : virtual Constructicons {
-                const inline static std::string zh_name = "碾压机";
+                ZH_NAME("碾压机");
             };
 
             struct Scavenger : virtual Constructicons {
-                const inline static std::string zh_name = "清扫机";
+                ZH_NAME("清扫机");
             };
 
             struct Mixmaster : virtual Constructicons {
-                const inline static std::string zh_name = "搅拌机";
+                ZH_NAME("搅拌机");
             };
 
             struct Hook : virtual Constructicons {
-                const inline static std::string zh_name = "吊钩";
+                ZH_NAME("吊钩");
             };
 
             struct LongHaul : virtual Constructicons {
-                const inline static std::string zh_name = "拖斗";
+                ZH_NAME("拖斗");
             };
 
             // *INDENT-OFF*
@@ -299,7 +301,7 @@ namespace Transformers
                 Hook,
                 LongHaul
             >, virtual Decepticons {
-                const inline static std::string zh_name = "大力神";
+                ZH_NAME("大力神");
             };
             // *INDENT-ON*
         }
@@ -307,16 +309,18 @@ namespace Transformers
         inline namespace __Insecticons
         {
             struct Shrapnel : virtual Insecticons {
-                const inline static std::string zh_name = "弹片";
+                ZH_NAME("弹片");
             };
 
             struct Bombshell : virtual Insecticons {
-                const inline static std::string zh_name = "炸弹";
+                ZH_NAME("炸弹");
             };
 
             struct Kickback : virtual Insecticons {
-                const inline static std::string zh_name = "反冲";
+                ZH_NAME("反冲");
             };
         }
     }
 }
+
+#undef ZH_NAME
