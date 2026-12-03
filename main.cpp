@@ -1,5 +1,6 @@
 #include <tuple>
 #include <string>
+#include <type_traits>
 
 #define _FRENZY_IS_BLUE
 
@@ -61,6 +62,14 @@ namespace Transformers
         struct Combiners : virtual Transformers {
             std::tuple<Members&...> members;
         };
+
+        template<unsigned Index, typename CombinerType>
+        struct combiner_member_type {
+            using type =  std::remove_reference_t<std::tuple_element_t<Index, decltype(CombinerType::members)>>;
+        };
+        
+        template<unsigned Index, typename CombinerType>
+        using combiner_member_type_t = typename combiner_member_type<Index, CombinerType>::type;
 
         struct Constructicons : virtual Decepticons {};
 
