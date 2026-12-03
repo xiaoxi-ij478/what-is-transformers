@@ -65,7 +65,7 @@ namespace Transformers
 
         template<unsigned Index, typename CombinerType>
         struct combiner_member_type {
-            using type =  std::remove_reference_t<std::tuple_element_t<Index, decltype(CombinerType::members)>>;
+            using type = std::remove_reference_t<std::tuple_element_t<Index, decltype(CombinerType::members)>>;
         };
         
         template<unsigned Index, typename CombinerType>
