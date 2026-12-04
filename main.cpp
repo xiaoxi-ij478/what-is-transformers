@@ -163,6 +163,15 @@ namespace Transformers
             ZH_NAME("感知器");
         };
 
+        struct Blaster : virtual Autobots {
+            ZH_NAME("录音机");
+
+            template<Color c>
+            struct Cassettes : virtual Autobots {
+                constexpr static Color color = c;
+            };
+        };
+
         inline namespace __Dinobots
         {
             struct Grimlock : virtual Dinobots {
