@@ -28,11 +28,12 @@
 				</Linker>
 			</Target>
 		</Build>
+		<Compiler>
+			<Add option="-std=gnu++17" />
+		</Compiler>
 		<Unit filename="main.cpp" />
 		<Extensions>
-			<lib_finder disable_auto="1">
-				<lib name="libcrypto++" />
-			</lib_finder>
+			<lib_finder disable_auto="1" />
 		</Extensions>
 	</Project>
 </CodeBlocks_project_file>

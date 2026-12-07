@@ -50,13 +50,13 @@ namespace Transformers
 
         struct Decepticons : virtual Transformers {};
 
-        struct MultiChanger : virtual Transformers {
+        struct MultiChangers : virtual Transformers {
             using Transformers::transform;
 
             virtual void transform(unsigned type) = 0;
         };
 
-        struct TripleChanger : virtual MultiChanger {};
+        struct TripleChangers : virtual MultiChangers {};
 
         template<typename... Members>
         struct Combiners : virtual Transformers {
@@ -65,18 +65,24 @@ namespace Transformers
 
         template<unsigned Index, typename CombinerType>
         struct combiner_member_type {
-            using type = std::remove_reference_t<std::tuple_element_t<Index, decltype(CombinerType::members)>>;
+            using type =
+                std::remove_reference_t<std::tuple_element_t<Index, decltype(CombinerType::members)>>;
         };
 
         template<unsigned Index, typename CombinerType>
-        using combiner_member_type_t = typename combiner_member_type<Index, CombinerType>::type;
-
-        struct Constructicons : virtual Decepticons {};
-
-        struct Insecticons : virtual Decepticons {};
+        using combiner_member_type_t =
+            typename combiner_member_type<Index, CombinerType>::type;
 
         template<Color c>
         struct Seeker : virtual Decepticons {};
+
+        struct Constructicons : virtual Decepticons {};
+
+        struct Stunticons : virtual Decepticons {};
+
+        struct Insecticons : virtual Decepticons {};
+
+        struct Reflectors : virtual Decepticons {};
 
         struct Dinobots : virtual Autobots {};
     }
@@ -140,6 +146,10 @@ namespace Transformers
         };
 
         struct Hoist : virtual Autobots {
+            ZH_NAME("滑车");
+        };
+
+        struct Grapple : virtual Autobots {
             ZH_NAME("吊车");
         };
 
@@ -155,12 +165,40 @@ namespace Transformers
             ZH_NAME("变速箱");
         };
 
+        struct Perceptor : virtual Autobots {
+            ZH_NAME("感知器");
+        };
+
+        struct Skids : virtual Autobots {
+            ZH_NAME("刹车");
+        };
+
+        struct Tracks : virtual Autobots {
+            ZH_NAME("轮胎");
+        };
+
         struct Powerglide : virtual Autobots {
             ZH_NAME("滑翔机");
         };
 
-        struct Perceptor : virtual Autobots {
-            ZH_NAME("感知器");
+        struct Beachcomber : virtual Autobots {
+            ZH_NAME("巨浪");
+        };
+
+        struct Brawn : virtual Autobots {
+            ZH_NAME("大汉");
+        };
+
+        struct Cosmos : virtual Autobots {
+            ZH_NAME("宇宙飞碟");
+        };
+
+        struct Huffer : virtual Autobots {
+            ZH_NAME("鲁莽");
+        };
+
+        struct Inferno : virtual Autobots {
+            ZH_NAME("消防车");
         };
 
         struct Blaster : virtual Autobots {
@@ -273,13 +311,13 @@ namespace Transformers
             };
         }
 
-        inline namespace __TripleChanger
+        inline namespace __TripleChangers
         {
-            struct Blitzwing : virtual TripleChanger, virtual Decepticons {
+            struct Blitzwing : virtual TripleChangers, virtual Decepticons {
                 ZH_NAME("闪电");
             };
 
-            struct Astrotrain : virtual TripleChanger, virtual Decepticons {
+            struct Astrotrain : virtual TripleChangers, virtual Decepticons {
                 ZH_NAME("大火车");
             };
         }
@@ -310,18 +348,40 @@ namespace Transformers
                 ZH_NAME("拖斗");
             };
 
-            // *INDENT-OFF*
-            struct Devastator : virtual Combiners<
-                Scrapper,
-                Bonecrusher,
-                Scavenger,
-                Mixmaster,
-                Hook,
-                LongHaul
-            >, virtual Decepticons {
+            struct Devastator :
+                virtual Combiners<Scrapper, Bonecrusher, Scavenger, Mixmaster, Hook, LongHaul>,
+                virtual Decepticons {
                 ZH_NAME("大力神");
             };
-            // *INDENT-ON*
+        }
+
+        inline namespace __Stunticons
+        {
+            struct Motormaster : virtual Stunticons {
+                ZH_NAME("汽车大师");
+            };
+
+            struct Breakdown : virtual Stunticons {
+                ZH_NAME("打击");
+            };
+
+            struct DeadEnd : virtual Stunticons {
+                ZH_NAME("封锁");
+            };
+
+            struct DragStrip : virtual Stunticons {
+                ZH_NAME("抢劫");
+            };
+
+            struct Wildrider : virtual Stunticons {
+                ZH_NAME("莽撞");
+            };
+
+            struct Menasor :
+                virtual Combiners<Motormaster, Breakdown, DeadEnd, DragStrip, Wildrider>,
+                virtual Decepticons {
+                ZH_NAME("飞天虎");
+            };
         }
 
         inline namespace __Insecticons
@@ -336,6 +396,21 @@ namespace Transformers
 
             struct Kickback : virtual Insecticons {
                 ZH_NAME("反冲");
+            };
+        }
+
+        inline namespace __Reflectors
+        {
+            struct Viewfinder : virtual Reflectors {
+                ZH_NAME("反光镜");
+            };
+
+            struct Spectro : virtual Reflectors {
+                ZH_NAME("快门");
+            };
+
+            struct Spyglass : virtual Reflectors {
+                ZH_NAME("闪光灯");
             };
         }
     }
