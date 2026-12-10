@@ -1,5 +1,5 @@
-#include <tuple>
 #include <string>
+#include <tuple>
 #include <type_traits>
 
 #define _FRENZY_IS_BLUE
@@ -41,7 +41,8 @@ namespace Transformers
     inline namespace __BaseTypes
     {
         struct Transformers {
-            // i think it unnecessary to include its chinese anme
+            ZH_NAME("变形金刚");
+
             virtual ~Transformers() = default;
 
             virtual void transform() = 0;
@@ -69,8 +70,9 @@ namespace Transformers
         template<typename... Members>
         struct Combiners : virtual Transformers {
             ZH_NAME("合体金刚");
-
             std::tuple<Members&...> members;
+
+            Combiners(Members&... members) : members(members...) {}
         };
 
         template<unsigned Index, typename CombinerType>
@@ -375,6 +377,8 @@ namespace Transformers
             struct Devastator :
                 virtual Combiners<Scrapper, Bonecrusher, Scavenger, Mixmaster, Hook, LongHaul>,
                 virtual Decepticons {
+                using Combiners::Combiners;
+
                 ZH_NAME("大力神");
             };
         }
@@ -404,6 +408,8 @@ namespace Transformers
             struct Menasor :
                 virtual Combiners<Motormaster, Breakdown, DeadEnd, DragStrip, Wildrider>,
                 virtual Decepticons {
+                using Combiners::Combiners;
+
                 ZH_NAME("飞天虎");
             };
         }
