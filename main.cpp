@@ -41,25 +41,35 @@ namespace Transformers
     inline namespace __BaseTypes
     {
         struct Transformers {
+            // i think it unnecessary to include its chinese anme
             virtual ~Transformers() = default;
 
             virtual void transform() = 0;
         };
 
-        struct Autobots : virtual Transformers {};
+        struct Autobots : virtual Transformers {
+            ZH_NAME("汽车人");
+        };
 
-        struct Decepticons : virtual Transformers {};
+        struct Decepticons : virtual Transformers {
+            ZH_NAME("霸天虎");
+        };
 
         struct MultiChangers : virtual Transformers {
+            // i have no idea what its chinese name is
             using Transformers::transform;
 
             virtual void transform(unsigned type) = 0;
         };
 
-        struct TripleChangers : virtual MultiChangers {};
+        struct TripleChangers : virtual MultiChangers {
+            ZH_NAME("三变金刚");
+        };
 
         template<typename... Members>
         struct Combiners : virtual Transformers {
+            ZH_NAME("合体金刚");
+
             std::tuple<Members&...> members;
         };
 
@@ -74,17 +84,30 @@ namespace Transformers
             typename combiner_member_type<Index, CombinerType>::type;
 
         template<Color c>
-        struct Seeker : virtual Decepticons {};
+        struct Seeker : virtual Decepticons {
+            // i use the name from wechat official account
+            ZH_NAME("追踪者");
+        };
 
-        struct Constructicons : virtual Decepticons {};
+        struct Constructicons : virtual Decepticons {
+            ZH_NAME("挖地虎");
+        };
 
-        struct Stunticons : virtual Decepticons {};
+        struct Stunticons : virtual Decepticons {
+            ZH_NAME("飞虎队");
+        };
 
-        struct Insecticons : virtual Decepticons {};
+        struct Insecticons : virtual Decepticons {
+            ZH_NAME("机器昆虫");
+        };
 
-        struct Reflectors : virtual Decepticons {};
+        struct Reflectors : virtual Decepticons {
+            ZH_NAME("照相机");
+        };
 
-        struct Dinobots : virtual Autobots {};
+        struct Dinobots : virtual Autobots {
+            ZH_NAME("机器恐龙");
+        };
     }
 
     // NVIDIA® Inside
@@ -295,6 +318,7 @@ namespace Transformers
 
         inline namespace __Seekers
         {
+            // yes, Starscream can be recolored MILLIONS of times so we use template
             template<Color c = Color::Red>
             struct Starscream : virtual Seeker<c> {
                 ZH_NAME("红蜘蛛");
