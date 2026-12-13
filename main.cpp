@@ -2,7 +2,7 @@
 #include <tuple>
 #include <type_traits>
 
-#define _FRENZY_IS_BLUE
+#include "config.h"
 
 #if defined _RUMBLE_IS_BLUE && defined _FRENZY_IS_BLUE
 #error define only rumble or frenzy

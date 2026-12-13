@@ -1,0 +1,6 @@
+#ifndef CONFIG_H_INCLUDED
+#define CONFIG_H_INCLUDED
+
+#define _FRENZY_IS_BLUE
+
+#endif // CONFIG_H_INCLUDED
