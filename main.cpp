@@ -89,6 +89,8 @@ namespace Transformers
         struct Seeker : virtual Decepticons {
             // i use the name from wechat official account
             ZH_NAME("追踪者");
+
+            constexpr static Color color = c;
         };
 
         struct Constructicons : virtual Decepticons {
