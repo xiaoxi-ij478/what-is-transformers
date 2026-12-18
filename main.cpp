@@ -76,14 +76,14 @@ namespace Transformers
         };
 
         template<unsigned Index, typename CombinerType>
-        struct combiner_member_type {
+        struct combiner_member {
             using type =
                 std::remove_reference_t<std::tuple_element_t<Index, decltype(CombinerType::members)>>;
         };
 
         template<unsigned Index, typename CombinerType>
-        using combiner_member_type_t =
-            typename combiner_member_type<Index, CombinerType>::type;
+        using combiner_member_t =
+            typename combiner_member<Index, CombinerType>::type;
 
         template<Color c>
         struct Seeker : virtual Decepticons {
