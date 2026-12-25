@@ -4,13 +4,11 @@
 
 #include "config.h"
 
-#if defined _RUMBLE_IS_BLUE && defined _FRENZY_IS_BLUE
-#error define only rumble or frenzy
-#endif
-
-#if !(defined _RUMBLE_IS_BLUE || defined _FRENZY_IS_BLUE)
-#error please define rumble or frenzy
-#endif
+static_assert(
+    (FRENZY_IS_BLUE && !RUMBLE_IS_BLUE) ||
+    (!FRENZY_IS_BLUE && RUMBLE_IS_BLUE),
+    "define only rumble or frenzy as blue"
+);
 
 enum class Color {
     Undef,
@@ -278,23 +276,11 @@ namespace Transformers
             };
 
             // *INDENT-OFF*
-            struct Rumble : virtual Cassettes<
-#ifdef _RUMBLE_IS_BLUE
-                Color::Blue
-#else
-                Color::Red
-#endif
-            > {
+            struct Rumble : virtual Cassettes<RUMBLE_IS_BLUE ? Color::Blue : Color::Red> {
                 ZH_NAME("轰隆隆");
             };
 
-            struct Frenzy : virtual Cassettes<
-#ifdef _FRENZY_IS_BLUE
-                Color::Blue
-#else
-                Color::Red
-#endif
-            > {
+            struct Frenzy : virtual Cassettes<FRENZY_IS_BLUE ? Color::Blue : Color::Red> {
                 ZH_NAME("迷乱");
             };
             // *INDENT-ON*
