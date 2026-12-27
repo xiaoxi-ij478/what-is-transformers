@@ -67,12 +67,20 @@ namespace Transformers
 
         template<typename... Members>
         struct Combiners : virtual Transformers {
+            // to disallow something like `Combiners<int, float>`
+            static_assert(
+                std::conjunction_v<std::is_base_of<Transformers, Members>...>,
+                "Combiner members must be all transformers"
+            );
+
             ZH_NAME("合体金刚");
             std::tuple<Members&...> members;
 
-            Combiners() = default;
             Combiners(Members&... members) : members(members...) {}
         };
+
+        // disallow creating combiners with no members
+        template<> struct Combiners<>;
 
         template<unsigned Index, typename CombinerType>
         struct combiner_member {
@@ -227,6 +235,10 @@ namespace Transformers
             ZH_NAME("消防车");
         };
 
+        struct OmegaSupreme : virtual Autobots {
+            ZH_NAME("大力金刚");
+        };
+
         struct Blaster : virtual Autobots {
             ZH_NAME("录音机");
 
@@ -276,13 +288,17 @@ namespace Transformers
                 constexpr static Color color = c;
             };
 
-            struct Rumble : virtual Cassettes<RUMBLE_IS_BLUE ? Color::Blue : Color::Red> {
+            // *INDENT-OFF*
+            struct Rumble :
+                virtual Cassettes<RUMBLE_IS_BLUE ? Color::Blue : Color::Red> {
                 ZH_NAME("轰隆隆");
             };
 
-            struct Frenzy : virtual Cassettes<FRENZY_IS_BLUE ? Color::Blue : Color::Red> {
+            struct Frenzy :
+                virtual Cassettes<FRENZY_IS_BLUE ? Color::Blue : Color::Red> {
                 ZH_NAME("迷乱");
             };
+            // *INDENT-ON*
 
             struct Ravage : virtual Cassettes<Color::Black> {
                 ZH_NAME("机器狗");
