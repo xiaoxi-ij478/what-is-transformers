@@ -275,7 +275,6 @@ namespace Transformers
                 constexpr static Color color = c;
             };
 
-            // *INDENT-OFF*
             struct Rumble : virtual Cassettes<RUMBLE_IS_BLUE ? Color::Blue : Color::Red> {
                 ZH_NAME("轰隆隆");
             };
@@ -283,7 +282,6 @@ namespace Transformers
             struct Frenzy : virtual Cassettes<FRENZY_IS_BLUE ? Color::Blue : Color::Red> {
                 ZH_NAME("迷乱");
             };
-            // *INDENT-ON*
 
             struct Ravage : virtual Cassettes<Color::Black> {
                 ZH_NAME("机器狗");
