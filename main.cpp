@@ -70,6 +70,7 @@ namespace Transformers
             ZH_NAME("合体金刚");
             std::tuple<Members&...> members;
 
+            Combiners() = default;
             Combiners(Members&... members) : members(members...) {}
         };
 
